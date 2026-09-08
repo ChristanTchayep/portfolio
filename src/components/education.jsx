@@ -111,7 +111,7 @@ export function Education() {
     {
       degree: "Bachelor's in Industrial Computing",
       school: "Haute École Louvain en Hainaut",
-      status: "Current",
+      status: "Completed",
       date: "2023 - 2026",
       images: ["images/helha.png"], 
       description: "Focused on electronics, automation, and industrial IT. The curriculum includes intensive practical training at Techno Campus (Competence Center), covering Pneumatics, Hydraulics, Regulation (Control Loops), Electrical Cabinet Maintenance, and Industrial Networks.",
