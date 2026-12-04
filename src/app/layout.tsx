@@ -23,7 +23,7 @@ const redHatMono = Red_Hat_Mono({
 
 const title = "Christan Tchayep — Industrial Computing & Cybersecurity"
 const description =
-  "Portfolio of Christan Tchayep: bachelor's in industrial computing (with distinction), master's student in cybersecurity at ULB and researcher at the CeREF. Automation, embedded systems, IoT and security."
+  "Portfolio of Christan Tchayep, industrial computing graduate based in Charleroi, Belgium, and cybersecurity master's student at ULB in Brussels. Bachelor with distinction, researcher at CeREF, WorldSkills Belgium Industry 4.0 national finalist - PLC, IoT, LoRa, React and Python projects."
 
 export const metadata: Metadata = {
   // Turns relative links (such as the preview image) into full URLs for other sites.
