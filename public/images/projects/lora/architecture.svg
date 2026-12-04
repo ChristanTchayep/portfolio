@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#172026"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0a6f96"/>
+    </marker>
+    <style>
+      .mono { font-family: 'DejaVu Sans Mono', 'Courier New', monospace; }
+      .box { fill: #ffffff; stroke: #172026; stroke-width: 1.5; }
+      .group { fill: #e7eaec; stroke: #172026; stroke-width: 1.5; }
+      .title { font-size: 15px; font-weight: 700; fill: #172026; }
+      .sub { font-size: 12px; fill: #3e4a53; }
+      .label { font-size: 11px; fill: #4f5c65; letter-spacing: 1px; }
+      .bus { font-size: 11px; font-weight: 700; fill: #0a6f96; }
+      .link { stroke: #172026; stroke-width: 1.5; fill: none; }
+      .flow { stroke: #0a6f96; stroke-width: 2.5; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="620" fill="#f3f5f6"/>
+
+  <!-- Header -->
+  <text x="30" y="40" class="mono label">PMUL3 · ACCESS CONTROL SYSTEM FOR DATACENTER</text>
+  <text x="30" y="64" class="title" font-size="20">System architecture</text>
+
+  <!-- ============ AUTONOMOUS SYSTEM ============ -->
+  <rect x="30" y="90" width="580" height="470" class="group"/>
+  <text x="46" y="114" class="mono label">AUTONOMOUS SYSTEM · EDGE</text>
+
+  <!-- ESP32 core -->
+  <rect x="250" y="270" width="140" height="110" fill="#172026"/>
+  <text x="320" y="312" text-anchor="middle" font-size="22" font-weight="700" fill="#f3f5f6">ESP32</text>
+  <text x="320" y="334" text-anchor="middle" font-size="12" fill="#aab6bd">dual-core MCU</text>
+  <text x="320" y="352" text-anchor="middle" font-size="11" fill="#aab6bd">access logic + user DB</text>
+
+  <!-- Peripherals (left column) -->
+  <rect x="50" y="140" width="150" height="58" class="box"/>
+  <text x="62" y="164" class="title" font-size="13">RFID RC522 ×2</text>
+  <text x="62" y="184" class="sub">Employees (badge)</text>
+
+  <rect x="50" y="296" width="150" height="58" class="box"/>
+  <text x="62" y="320" class="title" font-size="13">Fingerprint</text>
+  <text x="62" y="340" class="sub">R307S · admins</text>
+
+  <rect x="50" y="452" width="150" height="58" class="box"/>
+  <text x="62" y="476" class="title" font-size="13">2 LCD + keypad</text>
+  <text x="62" y="496" class="sub">User / admin HMI</text>
+
+  <!-- Peripherals (right column) -->
+  <rect x="440" y="140" width="150" height="58" class="box"/>
+  <text x="452" y="164" class="title" font-size="13">HC-SR04</text>
+  <text x="452" y="184" class="sub">Presence detection</text>
+
+  <rect x="440" y="296" width="150" height="58" class="box"/>
+  <text x="452" y="320" class="title" font-size="13">LoRa module</text>
+  <text x="452" y="340" class="sub">Event transmitter</text>
+
+  <rect x="440" y="452" width="150" height="58" class="box"/>
+  <text x="452" y="476" class="title" font-size="13">Servo MG90S</text>
+  <text x="452" y="496" class="sub">Door lock</text>
+
+  <!-- Bus links -->
+  <path d="M200 169 H225 V290 H250" class="link"/>
+  <text x="219" y="232" class="mono bus" transform="rotate(-90 219 232)">SPI</text>
+
+  <path d="M200 325 H250" class="link"/>
+  <text x="207" y="318" class="mono bus">UART</text>
+
+  <path d="M200 481 H225 V360 H250" class="link"/>
+  <text x="219" y="452" class="mono bus" transform="rotate(-90 219 452)">I2C ×2</text>
+
+  <path d="M390 290 H415 V169 H440" class="link"/>
+  <text x="409" y="246" class="mono bus" transform="rotate(-90 409 246)">GPIO</text>
+
+  <path d="M390 325 H440" class="link"/>
+  <text x="397" y="318" class="mono bus">UART</text>
+
+  <path d="M390 360 H415 V481 H440" class="link"/>
+  <text x="409" y="440" class="mono bus" transform="rotate(-90 409 440)">PWM</text>
+
+  <text x="46" y="545" class="sub">Works without network: access decisions are taken locally.</text>
+
+  <!-- ============ LoRa link ============ -->
+  <path d="M590 325 H655" class="flow" marker-end="url(#arrowBlue)"/>
+  <text x="624" y="312" text-anchor="middle" class="mono bus">LoRa</text>
+  <text x="626" y="346" text-anchor="middle" class="mono label">868 MHz</text>
+
+  <!-- Gateway -->
+  <rect x="660" y="285" width="130" height="80" class="box"/>
+  <text x="725" y="318" text-anchor="middle" class="title" font-size="14">LoRa gateway</text>
+  <text x="725" y="340" text-anchor="middle" class="sub">ChirpStack</text>
+  <text x="725" y="356" text-anchor="middle" class="sub">(LoRaWAN)</text>
+
+  <!-- ============ SERVER ============ -->
+  <rect x="830" y="90" width="340" height="300" class="group"/>
+  <text x="846" y="114" class="mono label">SERVER · DOCKER</text>
+
+  <rect x="850" y="135" width="140" height="56" class="box"/>
+  <text x="920" y="168" text-anchor="middle" class="title" font-size="14">MQTT</text>
+
+  <rect x="850" y="230" width="140" height="56" class="box"/>
+  <text x="920" y="263" text-anchor="middle" class="title" font-size="14">Node-RED</text>
+
+  <rect x="1010" y="230" width="140" height="56" class="box"/>
+  <text x="1080" y="263" text-anchor="middle" class="title" font-size="14">MySQL</text>
+
+  <rect x="850" y="320" width="300" height="50" class="box"/>
+  <text x="1000" y="350" text-anchor="middle" class="title" font-size="14">WebSocket server</text>
+
+  <path d="M790 310 H815 V163 H850" class="flow" marker-end="url(#arrowBlue)"/>
+  <path d="M920 191 V230" class="flow" marker-end="url(#arrowBlue)"/>
+  <path d="M990 258 H1010" class="flow" marker-end="url(#arrowBlue)"/>
+  <path d="M920 286 V320" class="flow" marker-end="url(#arrowBlue)"/>
+  <text x="1080" y="306" text-anchor="middle" class="mono label">access history</text>
+
+  <!-- ============ MOBILE ============ -->
+  <path d="M1000 370 V440" class="flow" marker-end="url(#arrowBlue)"/>
+  <text x="1012" y="410" class="mono bus">WebSocket</text>
+
+  <rect x="900" y="445" width="200" height="95" class="box"/>
+  <text x="1000" y="474" text-anchor="middle" class="title" font-size="14">Mobile app</text>
+  <text x="1000" y="495" text-anchor="middle" class="sub">React Native · Expo</text>
+  <text x="1000" y="513" text-anchor="middle" class="sub">PIN-protected</text>
+  <text x="1000" y="531" text-anchor="middle" class="sub">real-time monitoring</text>
+
+  <!-- One-way note -->
+  <rect x="630" y="445" width="255" height="95" fill="none" stroke="#0a6f96" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="646" y="470" class="mono bus">ONE-WAY DATA FLOW</text>
+  <text x="646" y="492" class="sub">The app can only read events:</text>
+  <text x="646" y="510" class="sub">no command can reach the access</text>
+  <text x="646" y="528" class="sub">system (smaller attack surface).</text>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0a6f96"/>
+    </marker>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#172026"/>
+    </marker>
+    <style>
+      .mono { font-family: 'DejaVu Sans Mono', 'Courier New', monospace; }
+      .box { fill: #ffffff; stroke: #172026; stroke-width: 1.5; }
+      .dark { fill: #172026; stroke: #172026; stroke-width: 1.5; }
+      .group { fill: #e7eaec; stroke: #172026; stroke-width: 1.5; }
+      .title { font-size: 15px; font-weight: 700; fill: #172026; }
+      .sub { font-size: 12px; fill: #3e4a53; }
+      .label { font-size: 11px; fill: #4f5c65; letter-spacing: 1px; }
+      .bus { font-size: 11px; font-weight: 700; fill: #0a6f96; }
+      .flow { stroke: #0a6f96; stroke-width: 2.5; fill: none; }
+      .link { stroke: #172026; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="600" fill="#f3f5f6"/>
+
+  <text x="30" y="40" class="mono label">CLARITY · HACKATHON MIC WALLONIA</text>
+  <text x="30" y="64" class="title" font-size="20">AI revision assistant: how a question is answered</text>
+
+  <!-- Teacher side -->
+  <rect x="30" y="120" width="190" height="120" class="box"/>
+  <text x="45" y="146" class="mono bus">TEACHER</text>
+  <text x="45" y="170" class="title">Uploads courses</text>
+  <text x="45" y="192" class="sub">course notes and</text>
+  <text x="45" y="209" class="sub">documents for</text>
+  <text x="45" y="226" class="sub">the class</text>
+
+  <!-- Student side -->
+  <rect x="30" y="300" width="190" height="120" class="box"/>
+  <text x="45" y="326" class="mono bus">STUDENT</text>
+  <text x="45" y="350" class="title">Asks a question</text>
+  <text x="45" y="372" class="sub">in a chat interface,</text>
+  <text x="45" y="389" class="sub">at any time</text>
+
+  <!-- Clarity group -->
+  <rect x="265" y="95" width="660" height="350" class="group"/>
+  <text x="281" y="119" class="mono label">CLARITY APPLICATION</text>
+
+  <rect x="285" y="135" width="190" height="105" class="box"/>
+  <text x="300" y="160" class="mono bus">1 · PROCESSING</text>
+  <text x="300" y="184" class="title">Course library</text>
+  <text x="300" y="206" class="sub">documents prepared so</text>
+  <text x="300" y="223" class="sub">they can be searched</text>
+
+  <rect x="285" y="315" width="190" height="105" class="box"/>
+  <text x="300" y="340" class="mono bus">2 · SEARCH</text>
+  <text x="300" y="364" class="title">Relevant passages</text>
+  <text x="300" y="386" class="sub">finds the parts of the</text>
+  <text x="300" y="403" class="sub">course that answer it</text>
+
+  <rect x="515" y="315" width="190" height="105" class="dark"/>
+  <text x="530" y="340" class="mono label" style="fill:#8a98a1">3 · LANGUAGE MODEL</text>
+  <text x="530" y="364" class="title" style="fill:#e4e9ec">Llama 3.2 / Phi-4</text>
+  <text x="530" y="386" class="sub" style="fill:#aab6bd">writes a clear answer</text>
+  <text x="530" y="403" class="sub" style="fill:#aab6bd">from those passages</text>
+
+  <rect x="745" y="315" width="160" height="105" class="box"/>
+  <text x="760" y="340" class="mono bus">4 · CHATBOT</text>
+  <text x="760" y="364" class="title">Answer</text>
+  <text x="760" y="386" class="sub">short, clear, based</text>
+  <text x="760" y="403" class="sub">on the course</text>
+
+  <path d="M220 180 H283" class="flow" marker-end="url(#arrowBlue)"/>
+  <path d="M220 360 H283" class="flow" marker-end="url(#arrowBlue)"/>
+  <path d="M380 240 V313" class="link" marker-end="url(#arrow)"/>
+  <path d="M475 367 H513" class="flow" marker-end="url(#arrowBlue)"/>
+  <path d="M705 367 H743" class="flow" marker-end="url(#arrowBlue)"/>
+  <path d="M825 420 V470 H125 V422" class="flow" marker-end="url(#arrowBlue)"/>
+  <text x="140" y="462" class="mono bus">ANSWER BACK TO THE STUDENT</text>
+
+  <!-- Deployment -->
+  <rect x="965" y="95" width="205" height="350" class="box"/>
+  <text x="980" y="121" class="mono label">DEPLOYMENT</text>
+  <rect x="980" y="140" width="175" height="120" class="group"/>
+  <text x="995" y="166" class="mono bus">CLOUD</text>
+  <text x="995" y="190" class="title">Microsoft Azure</text>
+  <text x="995" y="212" class="sub">hosted models,</text>
+  <text x="995" y="229" class="sub">for many users</text>
+  <text x="1067" y="288" text-anchor="middle" class="mono label">— OR —</text>
+  <rect x="980" y="305" width="175" height="120" class="group"/>
+  <text x="995" y="331" class="mono bus">LOCAL</text>
+  <text x="995" y="355" class="title">Ollama</text>
+  <text x="995" y="377" class="sub">models run on the</text>
+  <text x="995" y="394" class="sub">school's own machine</text>
+  <path d="M963 200 H610 V313" class="link" marker-end="url(#arrow)"/>
+  <text x="625" y="192" class="mono label">RUNS ON</text>
+
+  <!-- Roadmap -->
+  <rect x="30" y="510" width="1140" height="60" fill="none" stroke="#0a6f96" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="46" y="535" class="mono bus">ROADMAP</text>
+  <text x="46" y="556" class="sub">Quiz after each answer · references to the course sections used · chat history · revision calendar adapted to the student's level</text>
+</svg>

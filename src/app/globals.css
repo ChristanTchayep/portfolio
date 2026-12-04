@@ -1,0 +1,98 @@
+/* Design tokens — light (default) and dark themes.
+   The theme is chosen by the data-theme attribute on <html>. */
+:root {
+  --bg-page: #d3d7da;
+  --bg-surface: #e7eaec;
+  --bg-elevated: #f3f5f6;
+  --bg-subtle: #1720260a;
+  --border-color: #b3bbc1;
+  --border-strong: #172026;
+  --text-primary: #172026;
+  --text-secondary: #3e4a53;
+  --text-tertiary: #4f5c65;
+  --accent: #172026;
+  --accent-contrast: #f3f5f6;
+  --trend: #0a6f96;
+  --selection-bg: #0a6f9638;
+  --nav-bg: #172026;
+  --nav-text: #e4e9ec;
+  --color-success: #2b7a4b;
+  --color-warning: #d9a000;
+  --color-error: #b92d28;
+  --shadow-hard: 6px 6px 0 #17202626;
+
+  --font-display: var(--font-barlow-sc), "Arial Narrow", sans-serif;
+  --font-body: var(--font-barlow), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-red-hat-mono), ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-page: #141a1e;
+  --bg-surface: #1c2429;
+  --bg-elevated: #252f36;
+  --bg-subtle: #ffffff08;
+  --border-color: #334047;
+  --border-strong: #8a98a1;
+  --text-primary: #e4e9ec;
+  --text-secondary: #aab6bd;
+  --text-tertiary: #8a98a1;
+  --accent: #e4e9ec;
+  --accent-contrast: #141a1e;
+  --trend: #4fb8e0;
+  --selection-bg: #4fb8e047;
+  --nav-bg: #0e1215;
+  --nav-text: #e4e9ec;
+  --color-success: #43c27c;
+  --color-warning: #e6b422;
+  --color-error: #f07a74;
+  --shadow-hard: 6px 6px 0 #00000059;
+
+  color-scheme: dark;
+}
+
+html {
+  /* 17px base, like the reference site: everything in rem scales with it. */
+  font-size: 106.25%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--selection-bg);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-secondary) 45%, transparent);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes led-blink {
+  0%, 60% { opacity: 1; }
+  80% { opacity: 0.25; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

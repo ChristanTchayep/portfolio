@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# personal documents (reports, slides) kept next to the code but never published
+*.pdf
+*.PDF
+*.pptx
+*.docx

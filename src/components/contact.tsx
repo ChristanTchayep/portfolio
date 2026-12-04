@@ -1,203 +1,106 @@
 "use client"
 
-import { Box, Container, Typography, Paper } from '@mui/material'
-import { alpha, useTheme } from '@mui/material/styles'
-import MailIcon from '@mui/icons-material/Mail'
-import PhoneIcon from '@mui/icons-material/Phone'
-import LocationOnIcon from '@mui/icons-material/LocationOn'
-import LinkedInIcon from '@mui/icons-material/LinkedIn'
-import { SvgIconComponent } from '@mui/icons-material'
+import { useState } from "react"
+import { Box, Typography } from "@mui/material"
+import { Section, MonoLabel } from "./ui"
+import { getEmail, getPhone, getPhoneHref, GITHUB_URL, LINKEDIN_URL } from "./contact-details"
 
-// Définition de l'interface pour structurer les données
 interface ContactItem {
-  icon: SvgIconComponent
   label: string
-  value: string
+  value?: string
   href?: string
+  /** Hidden until the visitor clicks "Show …". */
+  reveal?: { button: string; value: () => string; href: () => string }
+}
+
+const contactItems: ContactItem[] = [
+  { label: "Email", reveal: { button: "Show e-mail", value: getEmail, href: () => `mailto:${getEmail()}` } },
+  { label: "Phone", reveal: { button: "Show phone number", value: getPhone, href: getPhoneHref } },
+  { label: "Location", value: "Charleroi, Belgium" },
+  { label: "LinkedIn", value: "Christan Tchayep", href: LINKEDIN_URL },
+  { label: "GitHub", value: "ChristanTchayep", href: GITHUB_URL },
+  { label: "Status", value: "Open to opportunities" },
+]
+
+const linkSx = {
+  color: "var(--text-primary)",
+  fontWeight: 500,
+  textDecoration: "underline",
+  textUnderlineOffset: "3px",
+  wordBreak: "break-word",
+  "&:hover": { color: "var(--trend)" },
+} as const
+
+function ContactValue({ item }: { item: ContactItem }) {
+  const [shown, setShown] = useState<{ value: string; href: string } | null>(null)
+
+  if (item.reveal) {
+    if (shown) {
+      return (
+        <Box component="a" href={shown.href} sx={linkSx}>
+          {shown.value}
+        </Box>
+      )
+    }
+    const { button, value, href } = item.reveal
+    return (
+      <Box
+        component="button"
+        type="button"
+        onClick={() => setShown({ value: value(), href: href() })}
+        sx={{
+          all: "unset",
+          cursor: "pointer",
+          px: 1.25,
+          py: 0.4,
+          border: "1px solid var(--border-strong)",
+          fontFamily: "var(--font-mono)",
+          fontSize: "0.85rem",
+          color: "var(--text-primary)",
+          "&:hover": { bgcolor: "var(--bg-subtle)" },
+          "&:focus-visible": { outline: "2px solid var(--trend)", outlineOffset: 2 },
+        }}
+      >
+        {button}
+      </Box>
+    )
+  }
+
+  if (item.href) {
+    const external = item.href.startsWith("http")
+    return (
+      <Box
+        component="a"
+        href={item.href}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noopener noreferrer" : undefined}
+        sx={linkSx}
+      >
+        {item.value}
+        {external && " ↗"}
+      </Box>
+    )
+  }
+
+  return <Typography sx={{ fontWeight: 500 }}>{item.value}</Typography>
 }
 
 export function Contact() {
-  const theme = useTheme()
-  const isDark = theme.palette.mode === 'dark'
-
-  const contactItems: ContactItem[] = [
-    {
-      icon: MailIcon,
-      label: 'Email',
-      value: 'juniortchayep@outlook.com',
-      href: 'mailto:juniortchayep@outlook.com',
-    },
-    {
-      icon: PhoneIcon,
-      label: 'Phone',
-      value: '+32 488 93 38 09',
-    },
-    {
-      icon: LinkedInIcon,
-      label: 'LinkedIn',
-      value: 'Christan Tchayep',
-      href: 'https://www.linkedin.com/in/christan-tchayep-4240a5340/'
-    },
-    {
-      icon: LocationOnIcon,
-      label: 'Location',
-      value: 'Charleroi, Belgium',
-    }
-  ]
-
   return (
-    <Box
-      id="contact"
-      sx={{
-        py: { xs: 6, md: 10 }, // Espacement vertical cohérent avec les autres sections
-      }}
-    >
-      <Container maxWidth="md">
+    <Section id="contact" title="Let's work together">
+      <Typography sx={{ color: "var(--text-secondary)", fontSize: "1.05rem", mb: 3, maxWidth: 680 }}>
+        I am open to new opportunities and collaborations. Feel free to contact me about industrial and
+        technological IT projects.
+      </Typography>
 
-        {/* --- EN-TÊTE --- */}
-        <Box sx={{ textAlign: 'center', marginBottom: 6 }}>
-          <Typography
-            variant="overline"
-            sx={{
-              color: "primary.main",
-              fontWeight: 600,
-              fontSize: "0.9rem",
-              letterSpacing: "0.1em",
-            }}
-          >
-            Get In Touch
-          </Typography>
-          
-          <Typography
-            variant="h2"
-            sx={{
-              fontWeight: 800,
-              marginBottom: 2,
-              marginTop: 1,
-              // Même dégradé que About et Skills
-              background: isDark 
-                ? `linear-gradient(45deg, #90caf9 30%, #ce93d8 90%)` 
-                : `linear-gradient(45deg, #1784de 30%, #9c27b0 90%)`, 
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}
-          >
-           Let&apos;s collaborate together
-          </Typography>
-
-          <Typography
-            variant="body1"
-            sx={{
-              color: 'text.secondary',
-              fontSize: { xs: '1rem', sm: '1.1rem' },
-              lineHeight: 1.6,
-              maxWidth: '600px',
-              mx: 'auto'
-            }}
-          >
-            Listening to new opportunities and collaborations. Do not hesitate to contact me to discuss industrial and technological IT projects.
-          </Typography>
-        </Box>
-
-        {/* --- GRILLE 2x2 --- */}
-        <Box sx={{
-          display: 'grid',
-          gridTemplateColumns: {
-            xs: '1fr',                   
-            sm: '1fr',                   
-            md: 'repeat(2, minmax(0, 1fr))', 
-          },
-          gap: 3,
-          alignItems: 'stretch',
-          marginBottom: 4,
-        }}>
-          {contactItems.map((item, index) => {
-            const IconComponent = item.icon
-            const isLink = !!item.href
-
-            return (
-              <Paper
-                key={index}
-                elevation={0}
-                component={isLink ? 'a' : 'div'}
-                href={isLink ? item.href : undefined}
-                target={isLink && item.href?.startsWith('http') ? '_blank' : undefined}
-                rel={isLink && item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-                sx={{
-                  padding: 3,
-                  backgroundColor: isDark ? alpha(theme.palette.primary.main, 0.05) : alpha(theme.palette.primary.main, 0.02),
-                  border: `1px solid ${theme.palette.divider}`,
-                  borderRadius: 3,
-                  transition: 'all 0.3s ease',
-                  
-                  display: 'flex',
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: 2,
-                  
-                  textDecoration: 'none',
-                  cursor: isLink ? 'pointer' : 'default',
-                  
-                  '&:hover': isLink ? {
-                    backgroundColor: isDark ? alpha(theme.palette.primary.main, 0.1) : alpha(theme.palette.primary.main, 0.05),
-                    transform: 'translateY(-2px)',
-                    borderColor: theme.palette.primary.main, 
-                  } : {},
-                }}
-              >
-                {/* Boîte de l'icône */}
-                <Box
-                  sx={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    width: 50,
-                    height: 50,
-                    backgroundColor: isDark ? alpha(theme.palette.background.paper, 0.5) : '#fff',
-                    borderRadius: '50%',
-                    flexShrink: 0,
-                    boxShadow: 1
-                  }}
-                >
-                  <IconComponent
-                    sx={{
-                      color: 'primary.main',
-                      fontSize: '1.5rem',
-                    }}
-                  />
-                </Box>
-
-                {/* Contenu Texte */}
-                <Box sx={{ overflow: 'hidden' }}>
-                  <Typography
-                    variant="caption"
-                    sx={{
-                      color: 'text.secondary',
-                      fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.5px'
-                    }}
-                  >
-                    {item.label}
-                  </Typography>
-                  <Typography
-                    variant="body1"
-                    sx={{
-                      fontWeight: 600,
-                      color: 'text.primary',
-                      fontSize: { xs: '0.95rem', sm: '1.05rem' },
-                      wordBreak: 'break-all', // Empêche les débordements sur mobile
-                    }}
-                  >
-                    {item.value}
-                  </Typography>
-                </Box>
-              </Paper>
-            )
-          })}
-        </Box>
-      </Container>
-    </Box>
+      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" }, gap: 1.5 }}>
+        {contactItems.map((item) => (
+          <Box key={item.label} sx={{ border: "1px solid var(--border-strong)", bgcolor: "var(--bg-surface)", px: 2, py: 1.5 }}>
+            <MonoLabel sx={{ mb: 0.5 }}>{item.label}</MonoLabel>
+            <ContactValue item={item} />
+          </Box>
+        ))}
+      </Box>
+    </Section>
   )
 }

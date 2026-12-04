@@ -1,37 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio — Christan Tchayep
 
-## Getting Started
+Personal portfolio: industrial computing, cybersecurity and IoT projects, education and competitions.
 
-First, run the development server:
+Built with Next.js (App Router), React and Material UI. Light and dark themes.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+|---|---|
+| Page sections (Hero, About, Experience, Projects…) | `src/components/` |
+| Shared UI (section, badges, image carousel) | `src/components/ui.tsx` |
+| Colours, fonts, light / dark tokens | `src/app/globals.css` |
+| Contact links (e-mail, phone, LinkedIn, GitHub) | `src/components/contact-details.ts` |
+| Images, one folder per project or event | `public/images/` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Adding a project
 
-## Learn More
+1. Put its images in `public/images/projects/<project>/` (JPG for photos, about 1 920 px wide at most).
+2. Add an entry to the `projects` list in `src/components/projects.tsx`.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# Portfolio
+Images are shown through `next/image`, which resizes them and serves AVIF / WebP automatically.

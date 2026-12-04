@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="'DejaVu Sans', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0a6f96"/>
+    </marker>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#172026"/>
+    </marker>
+    <style>
+      .mono { font-family: 'DejaVu Sans Mono', 'Courier New', monospace; }
+      .box { fill: #ffffff; stroke: #172026; stroke-width: 1.5; }
+      .group { fill: #e7eaec; stroke: #172026; stroke-width: 1.5; }
+      .title { font-size: 15px; font-weight: 700; fill: #172026; }
+      .sub { font-size: 12px; fill: #3e4a53; }
+      .label { font-size: 11px; fill: #4f5c65; letter-spacing: 1px; }
+      .bus { font-size: 11px; font-weight: 700; fill: #0a6f96; }
+      .flow { stroke: #0a6f96; stroke-width: 2.5; fill: none; }
+      .link { stroke: #172026; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="620" fill="#f3f5f6"/>
+
+  <text x="30" y="40" class="mono label">NACE EXPLORER · CeREF TECHNIQUE</text>
+  <text x="30" y="64" class="title" font-size="20">Enrichment pipeline</text>
+
+  <!-- Input -->
+  <rect x="30" y="140" width="150" height="120" class="box"/>
+  <text x="105" y="172" text-anchor="middle" class="mono label">INPUT</text>
+  <text x="105" y="198" text-anchor="middle" class="title">Excel / CSV</text>
+  <text x="105" y="220" text-anchor="middle" class="sub">BCE export</text>
+  <text x="105" y="238" text-anchor="middle" class="sub">number + name</text>
+
+  <!-- Pipeline group -->
+  <rect x="215" y="100" width="780" height="200" class="group"/>
+  <text x="231" y="124" class="mono label">PIPELINE · PARALLEL WORKERS</text>
+
+  <rect x="235" y="145" width="170" height="130" class="box"/>
+  <text x="250" y="170" class="mono bus">STEP 1</text>
+  <text x="250" y="194" class="title">Find website</text>
+  <text x="250" y="216" class="sub">BCE data, e-mail</text>
+  <text x="250" y="233" class="sub">domain, web search</text>
+  <text x="250" y="250" class="sub">(DuckDuckGo / Brave)</text>
+
+  <rect x="425" y="145" width="170" height="130" class="box"/>
+  <text x="440" y="170" class="mono bus">STEP 2</text>
+  <text x="440" y="194" class="title">Verify website</text>
+  <text x="440" y="216" class="sub">address, phone and</text>
+  <text x="440" y="233" class="sub">BCE number found</text>
+  <text x="440" y="250" class="sub">on the pages</text>
+
+  <rect x="615" y="145" width="170" height="130" class="box"/>
+  <text x="630" y="170" class="mono bus">STEP 3</text>
+  <text x="630" y="194" class="title">Find e-mail</text>
+  <text x="630" y="216" class="sub">contact address</text>
+  <text x="630" y="233" class="sub">extracted from the</text>
+  <text x="630" y="250" class="sub">official site</text>
+
+  <rect x="805" y="145" width="170" height="130" class="box"/>
+  <text x="820" y="170" class="mono bus">STEP 4</text>
+  <text x="820" y="194" class="title">Export Excel</text>
+  <text x="820" y="216" class="sub">status per row:</text>
+  <text x="820" y="233" class="sub">Found / To check</text>
+  <text x="820" y="250" class="sub">+ changes sheet</text>
+
+  <path d="M180 200 H233" class="flow" marker-end="url(#arrowBlue)"/>
+  <path d="M405 210 H423" class="flow" marker-end="url(#arrowBlue)"/>
+  <path d="M595 210 H613" class="flow" marker-end="url(#arrowBlue)"/>
+  <path d="M785 210 H803" class="flow" marker-end="url(#arrowBlue)"/>
+  <path d="M995 200 H1033" class="flow" marker-end="url(#arrowBlue)"/>
+
+  <!-- Output -->
+  <rect x="1035" y="140" width="140" height="120" class="box"/>
+  <text x="1105" y="172" text-anchor="middle" class="mono label">OUTPUT</text>
+  <text x="1105" y="198" text-anchor="middle" class="title">Completed</text>
+  <text x="1105" y="216" text-anchor="middle" class="title">file</text>
+  <text x="1105" y="238" text-anchor="middle" class="sub">website + e-mail</text>
+
+  <!-- Support layer -->
+  <rect x="215" y="350" width="240" height="110" class="box"/>
+  <text x="230" y="376" class="mono bus">WEB INTERFACE</text>
+  <text x="230" y="400" class="title">Streamlit</text>
+  <text x="230" y="422" class="sub">drag &amp; drop files, queue,</text>
+  <text x="230" y="440" class="sub">history, stop / resume</text>
+
+  <rect x="485" y="350" width="240" height="110" class="box"/>
+  <text x="500" y="376" class="mono bus">PERSISTENCE</text>
+  <text x="500" y="400" class="title">SQLite cache</text>
+  <text x="500" y="422" class="sub">resumes after a crash or</text>
+  <text x="500" y="440" class="sub">shutdown, reuses results</text>
+
+  <rect x="755" y="350" width="240" height="110" class="box"/>
+  <text x="770" y="376" class="mono bus">QUALITY</text>
+  <text x="770" y="400" class="title">Reference set</text>
+  <text x="770" y="422" class="sub">hand-checked data, tuning /</text>
+  <text x="770" y="440" class="sub">control split, precision</text>
+
+  <path d="M335 350 V300" class="link" marker-end="url(#arrow)"/>
+  <path d="M605 350 V300" class="link" marker-end="url(#arrow)"/>
+  <path d="M875 350 V300" class="link" marker-end="url(#arrow)"/>
+
+  <rect x="215" y="500" width="780" height="70" fill="none" stroke="#0a6f96" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="231" y="527" class="mono bus">RULE OF THE PROJECT</text>
+  <text x="231" y="550" class="sub">A rule change is kept only if the score on the hand-checked reference set does not drop, above all on the control rows.</text>
+</svg>

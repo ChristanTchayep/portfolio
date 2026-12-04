@@ -1,170 +1,186 @@
 "use client"
-import { Box, Container, Typography, Grid, Paper, Chip, Stack } from '@mui/material'
-import { useTheme, alpha } from '@mui/material/styles'
 
-// Icons
-import SchoolIcon from '@mui/icons-material/School';
-import { EmojiObjects, SportsSoccer } from '@mui/icons-material';
+import { Box, Typography, Stack } from "@mui/material"
+import { FR, GB } from "country-flag-icons/react/3x2"
+import { Section, MonoLabel } from "./ui"
 
+/** Age today, counted in Belgian time (the server runs in UTC). */
 export function calculateAge(): number {
-  const today = new Date()
-  const birth = new Date("2003-03-10")
-  let age = today.getFullYear() - birth.getFullYear()  
-  const monthDiff = today.getMonth() - birth.getMonth()
-  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
-    age--
-  }
+  const [year, month, day] = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Brussels" })
+    .format(new Date())
+    .split("-")
+    .map(Number)
+  let age = year - 2003
+  // Birthday: 10 March 2003.
+  if (month < 3 || (month === 3 && day < 10)) age--
   return age
 }
-export function About() {
-  const theme = useTheme()
-  const isDark = theme.palette.mode === 'dark'
 
-  // Données structurées pour les cartes de parcours
-  const journeySteps = [
-    {
-      title: "Goal",
-      icon: <EmojiObjects />,
-      color: "#f57c00", // Orange
-      text: "My goal is to work for a company specializing in one of the fields of industrial IT, so that I can play an active role in technological progress and contribute to society's development.",
-      tags: ["Industrial IT", "Innovation", "Impact"],
-    },
-    {
-      title: "Knowledge",
-      icon: <SchoolIcon />,
-      color: "#0288d1", // Bleu
-      text: "I have developed strong knowledge in programming languages, mobile development, and automation, as well as in embedded systems and IoT solutions.",
-      tags: ["Programming", "Automation", "IoT"]
-    },
-    {
-      title: "Hobbies & Interests",
-      icon: <SportsSoccer />,
-      color: "#7b1fa2", // Violet
-      text: "I am passionate about music, especially the piano, which offers me a real moment of relaxation and escape. I also enjoy soccer, another way for me to entertain myself and recharge my batteries.",
-      tags: ["Piano", "Soccer", "Music"]
-    },
-  ]
+const specs: { label: string; value: React.ReactNode }[] = [
+  {
+    label: "Languages",
+    value: (
+      <Stack spacing={0.5}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <FR title="French" style={{ width: 22, height: 15, flexShrink: 0 }} />
+          <strong>French</strong> <Box component="span" sx={{ color: "var(--text-tertiary)" }}>Native</Box>
+        </Box>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <GB title="English" style={{ width: 22, height: 15, flexShrink: 0 }} />
+          <strong>English</strong> <Box component="span" sx={{ color: "var(--text-tertiary)" }}>Intermediate (B1)</Box>
+        </Box>
+      </Stack>
+    ),
+  },
+  { label: "Based in", value: "Charleroi, Belgium — since 2023" },
+  { label: "Origin", value: "Cameroon" },
+  { label: "Current role", value: "Researcher, CeREF Technique (HELHa) — Q-RadTIM" },
+  {
+    label: "Education",
+    value: (
+      <Stack spacing={0.25}>
+        <span>Master&apos;s in Cybersecurity, ULB — in progress</span>
+        <span>Bachelor&apos;s in Industrial Computing, HELHa — with distinction</span>
+      </Stack>
+    ),
+  },
+  { label: "Core domains", value: "Automation · Embedded systems · IoT · Cybersecurity · Programming" },
+  { label: "Hobbies", value: "Piano, music, soccer" },
+]
 
-  
+const features = [
+  "Programs Siemens and Schneider PLCs, HMIs and control loops",
+  "Builds embedded firmware for ESP32 and Arduino",
+  "Develops web and mobile apps that supervise industrial systems",
+  "Processes DICOM medical imaging data, from metadata to AI image analysis",
+  "Reads the datasheet before wiring the component",
+]
+
+/** Personal profile laid out like a component datasheet. */
+function Datasheet() {
   return (
     <Box
-      id="about"
       sx={{
-        py: { xs: 6, md: 10 },
+        bgcolor: "var(--bg-elevated)",
+        border: "1px solid var(--border-strong)",
+        boxShadow: "var(--shadow-hard)",
+        color: "var(--text-primary)",
       }}
     >
-      <Container maxWidth="lg">
-
-        {/* TITRE DE SECTION */}
-        <Box sx={{ mb: 4, textAlign: "center" }}>
-          <Typography
-            variant="h2"
-            sx={{
-              fontWeight: 800,
-              mt: 1,
-              background: isDark
-                ? `linear-gradient(45deg, #90caf9 30%, #ce93d8 90%)`
-                : `linear-gradient(45deg, #1976d2 30%, #9c27b0 90%)`,
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            About Me
+      {/* Header */}
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-end",
+          gap: 2,
+          px: { xs: 2, md: 3 },
+          pt: 2.5,
+          pb: 1.5,
+          borderBottom: "3px double var(--border-strong)",
+        }}
+      >
+        <Box>
+          <MonoLabel>Datasheet</MonoLabel>
+          <Typography sx={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: { xs: "1.6rem", md: "2rem" }, lineHeight: 1.1 }}>
+            CT-2003
+          </Typography>
+          <Typography sx={{ color: "var(--text-secondary)", fontSize: "1.02rem" }}>
+            Industrial computing profile
           </Typography>
         </Box>
+        <Box sx={{ textAlign: "right" }}>
+          <MonoLabel>Rev. {new Date().getFullYear()}</MonoLabel>
+          <MonoLabel sx={{ color: "var(--color-success)", fontWeight: 600 }}>● Active</MonoLabel>
+        </Box>
+      </Box>
 
-        {/* 1. INTRO & PROFIL */}
-        <Grid container spacing={6} alignItems="center" sx={{ mb: 6 }}>
-          {/* Texte Intro */}
-          <Grid size={{ xs: 12 }}>
-            <Typography variant="h4" fontWeight={700} sx={{ mb: 2 }}>
-              Hi, I am Christan Tchayep
-            </Typography>
-
-            {/* Paragraphe 1 : Identité & Parcours (Cameroun -> Belgique) */}
-            <Typography variant="body1" color="text.secondary" sx={{ fontSize: '1.1rem', lineHeight: 1.8, mb: 2, textAlign: 'justify' }}>
-              I am {calculateAge()} years old and currently a third-year student in industrial computer science at HELHa in Charleroi.
-              Born in Cameroon, I completed my primary and secondary education there, graduating with my high school diploma in 2022.
-              I then began my first year of physics at the University of Yaoundé I, which I successfully completed.
-            </Typography>
-
-            {/* Paragraphe 2 : Motivation & Arrivée en Belgique */}
-            <Typography variant="body1" color="text.secondary" sx={{ fontSize: '1.1rem', lineHeight: 1.8, mb: 2, textAlign: 'justify' }}>
-              Passionate about computer science and eager to deepen my knowledge in this field, I applied for a student visa to pursue my studies in industrial computer science abroad.
-              After obtaining this visa, I moved to Belgium, where I have been living since 2023.
-            </Typography>
-
-            {/* Paragraphe 3 : Soft Skills & Jobs Étudiants (TRES IMPORTANT POUR LE PORTFOLIO) */}
-            <Typography variant="body1" color="text.secondary" sx={{ fontSize: '1.1rem', lineHeight: 1.8, mb: 2, textAlign: 'justify' }}>
-              Throughout my entire academic journey, my parents have always encouraged and supported me.
-              Their constant motivation played an essential role in my determination to pursue higher education and to give my best in everything I undertake.
-            </Typography>
-            <Typography variant="body1" color="text.secondary" sx={{ fontSize: '1.1rem', lineHeight: 1.8, mb: 4, textAlign: 'justify' }}>
-              During my first two years at HELHa, I completed all my courses thanks to consistent work, strong motivation, and good time management. 
-              In parallel with my studies, I also take on student jobs to finance my education and cover my living expenses. These work experiences have helped me develop a sense of responsibility, autonomy, and perseverance, while allowing me to pursue my academic goals under good conditions.
-            </Typography>
-
-          </Grid>
-        </Grid>
-
-        {/* 2. LE PARCOURS (3 CARDS) */}
-        <Grid container spacing={4} sx={{ mb: 8 }}>
-          {journeySteps.map((step, index) => (
-            <Grid size={{ xs: 12, md: 4 }} key={index}>
-              <Paper
-                elevation={isDark ? 2 : 0}
-                sx={{
-                  p: 4,
-                  height: '100%',
-                  borderRadius: 4,
-                  bgcolor: isDark ? alpha(theme.palette.background.paper, 0.6) : '#fff',
-                  border: '1px solid',
-                  borderColor: 'divider',
-                  transition: 'transform 0.3s ease',
-                }}
-              >
-                <Box sx={{
-                  width: 50, height: 50,
-                  borderRadius: 3,
-                  bgcolor: alpha(step.color, 0.1),
-                  color: step.color,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  mb: 3
-                }}>
-                  {step.icon}
+      <Box sx={{ px: { xs: 2, md: 3 }, py: 2.5 }}>
+        <MonoLabel sx={{ color: "var(--text-primary)", fontWeight: 600, mb: 1 }}>1 · Specifications</MonoLabel>
+        <Box component="table" sx={{ width: "100%", borderCollapse: "collapse", fontSize: "1rem", mb: 3 }}>
+          <tbody>
+            {specs.map((s) => (
+              <Box component="tr" key={s.label} sx={{ borderTop: "1px solid var(--border-color)", "&:last-of-type": { borderBottom: "1px solid var(--border-color)" } }}>
+                <Box
+                  component="th"
+                  scope="row"
+                  sx={{
+                    textAlign: "left",
+                    verticalAlign: "top",
+                    width: { xs: 110, md: 140 },
+                    py: 1,
+                    pr: 2,
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "0.76rem",
+                    fontWeight: 500,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.06em",
+                    color: "var(--text-tertiary)",
+                  }}
+                >
+                  {s.label}
                 </Box>
+                <Box component="td" sx={{ py: 1 }}>{s.value}</Box>
+              </Box>
+            ))}
+          </tbody>
+        </Box>
 
-                <Typography variant="h6" fontWeight={700} sx={{ mb: 0.5 }}>
-                  {step.title}
-                </Typography>
-
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 3, lineHeight: 1.6 }}>
-                  {step.text}
-                </Typography>
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 'auto' }}>
-                  {step.tags
-                    .slice()
-                    .sort((a, b) => a.localeCompare(b))
-                    .map((tag, tagIndex) => (
-                      <Chip
-                        key={tagIndex}
-                        label={tag}
-                        size="small"
-                        sx={{
-                          bgcolor: alpha(step.color, 0.15),
-                          color: step.color,
-                          fontWeight: 500,
-                        }}
-                      />
-                    ))}
-                </Box>
-              </Paper>
-            </Grid>
+        <MonoLabel sx={{ color: "var(--text-primary)", fontWeight: 600, mb: 1 }}>2 · Features</MonoLabel>
+        <Box component="ul" sx={{ m: 0, pl: 2.5, color: "var(--text-secondary)", fontSize: "1rem", "& li": { mb: 0.5 } }}>
+          {features.map((f) => (
+            <li key={f}>{f}</li>
           ))}
-        </Grid>
+        </Box>
+      </Box>
 
-
-      </Container>
+      <Box sx={{ px: { xs: 2, md: 3 }, py: 1, borderTop: "1px solid var(--border-color)", display: "flex", justifyContent: "space-between" }}>
+        <MonoLabel sx={{ fontSize: "0.68rem" }}>Christan Tchayep · Charleroi</MonoLabel>
+        <MonoLabel sx={{ fontSize: "0.68rem" }}>Page 1 / 1</MonoLabel>
+      </Box>
     </Box>
+  )
+}
+
+export function About() {
+  const paragraphSx = { color: "var(--text-secondary)", fontSize: "1.05rem", lineHeight: 1.75 }
+
+  return (
+    <Section id="about" title="About me">
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "1.1fr 1fr" },
+          gap: { xs: 5, md: 6 },
+          alignItems: "start",
+        }}
+      >
+        <Stack spacing={2}>
+          <Typography sx={paragraphSx}>
+            I am {calculateAge()} years old. Born in Cameroon, I completed my primary and secondary education
+            there, graduating from high school in 2022, then successfully completed a first year of physics at the
+            University of Yaoundé I.
+          </Typography>
+          <Typography sx={paragraphSx}>
+            Passionate about computer science and eager to go deeper, I applied for a student visa to study
+            industrial computing abroad. I have been living in Belgium since 2023, where I obtained my
+            bachelor&apos;s degree in industrial computing at HELHa with distinction. I am now pursuing a
+            Master&apos;s in cybersecurity at ULB, while working as a researcher at HELHa&apos;s CeREF on the
+            Q-RadTIM project.
+          </Typography>
+          <Typography sx={paragraphSx}>
+            Throughout my studies my parents have always encouraged and supported me. Alongside my courses, I
+            take on student jobs to finance my education and cover my living expenses, which taught me
+            responsibility, autonomy and perseverance.
+          </Typography>
+          <Typography sx={paragraphSx}>
+            My goal is to join a company working in industrial IT, to play an active role in technological
+            progress and contribute to society&apos;s development.
+          </Typography>
+        </Stack>
+
+        <Datasheet />
+      </Box>
+    </Section>
   )
 }
