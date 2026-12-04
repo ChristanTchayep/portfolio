@@ -28,7 +28,7 @@ const steps: Step[] = [
     date: "2026 – Present",
     active: true,
     description:
-      "I continue working on Q-RadTIM as a researcher, on the analysis and processing of DICOM medical imaging data, with the goal of moving radiology equipment from periodic quality checks to predictive maintenance. I also built NACE Explorer, a web scraping tool that completes exports of Belgian organisations with their official website and contact e-mail.",
+      "I continue working on Q-RadTIM as a researcher, on the analysis and processing of DICOM medical imaging data. The project improves the quality control of radiology equipment with multi-density phantoms, image recognition and AI-based predictive maintenance. I also built NACE Explorer, a web scraping tool that completes exports of Belgian organisations with their official website and contact e-mail.",
     tags: ["DICOM", "Predictive maintenance", "Python", "Web scraping", "Data processing", "AI"],
     transition: "Bachelor's degree obtained with distinction",
   },
@@ -39,7 +39,7 @@ const steps: Step[] = [
     place: "Mons, Belgium",
     date: "2025 – 2026",
     description:
-      "Thesis internship on the Q-RadTIM research project (Quality Radiology Through Intelligent Monitoring). I designed and built a complete pipeline for DICOM medical imaging files: real-time folder monitoring, metadata extraction, storage and an interactive dashboard to follow acquisition parameters over time. I then added an AI module that detects image artefacts with two ResNet18 models.",
+      "Thesis internship on the Q-RadTIM research project (Quality Radiology Through Intelligent Monitoring), which improves the quality control of radiology equipment. I designed and built a complete pipeline for DICOM medical imaging files: real-time folder monitoring, metadata extraction, storage and an interactive dashboard to follow acquisition parameters over time. I then added an image recognition module that detects artefacts on images of a multi-density phantom with two ResNet18 models.",
     tags: ["Python", "pydicom", "SurrealDB", "Next.js", "Docker", "GitLab CI/CD", "OpenCV", "PyTorch"],
   },
 ]

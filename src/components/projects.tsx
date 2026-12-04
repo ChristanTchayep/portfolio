@@ -42,13 +42,13 @@ Quality is measured, not guessed: a reference set of real rows checked by hand i
     status: "Completed",
     summary:
       "Automated pipeline for medical imaging files: DICOM monitoring, metadata extraction, dashboard and AI artefact detection.",
-    description: `Bachelor's thesis carried out at the CeREF Technique (HELHa) for the Q-RadTIM research project (Quality Radiology Through Intelligent Monitoring), which aims to move radiology equipment from periodic quality checks to predictive maintenance.
+    description: `Bachelor's thesis carried out at the CeREF Technique (HELHa) for Q-RadTIM (Quality Radiology Through Intelligent Monitoring), a research project supported by the French Community of Belgium (October 2025 – September 2027). It aims to improve the quality control of radiology equipment along three lines: AI-based predictive maintenance that anticipates failures before they affect image quality or the safety of patients and staff, new quality-control tools based on multi-density phantoms that reproduce the densities of human tissues, and standardised maintenance protocols for different types of equipment (conventional radiology, CT scanners...).
 
-I built a complete, fully automated chain. A Python watcher (watchdog) detects new DICOM files in real time, pydicom extracts their metadata (including nested sequences, while large binary fields are summarised), and the data is stored in SurrealDB, a hybrid document and relational database, through SurrealQL queries over HTTP.
+My part was the data side of the project. I built a complete, fully automated chain. A Python watcher (watchdog) detects new DICOM files in real time, pydicom extracts their metadata (including nested sequences, while large binary fields are summarised), and the data is stored in SurrealDB, a hybrid document and relational database, through SurrealQL queries over HTTP.
 
 A Next.js and Material UI dashboard then displays the data with charts and filters, so technical staff can follow acquisition parameters over time and detect equipment drift early. The services run in Docker containers orchestrated with Docker Compose, and a GitLab CI/CD pipeline checks the backend and frontend, builds the images and publishes them to a registry.
 
-Having finished ahead of schedule, I added an image analysis module. Images of a densitometric phantom are pre-processed with OpenCV (normalisation, Gaussian blur, Canny and Sobel edge detection), cut into 128x128 tiles, and classified by two ResNet18 models (image and edges) whose votes are combined to flag artefacts. A Gradio interface was used for prototyping.`,
+Having finished ahead of schedule, I added the image recognition part. Images of the multi-density phantom are pre-processed with OpenCV (normalisation, Gaussian blur, Canny and Sobel edge detection), cut into 128x128 tiles, and classified by two ResNet18 models (image and edges) whose votes are combined to flag artefacts. A Gradio interface was used for prototyping.`,
     techStack: ["Python", "pydicom", "Watchdog", "Flask", "SurrealDB", "Next.js", "Material UI", "Chart.js", "Docker", "GitLab CI/CD", "OpenCV", "PyTorch (ResNet18)", "Gradio"],
     images: ["/images/projects/qradtim/dashboard.jpg", "/images/projects/qradtim/charts.jpg", "/images/projects/qradtim/architecture.jpg", "/images/projects/qradtim/phantom.jpg"],
   },
