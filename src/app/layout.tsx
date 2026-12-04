@@ -21,10 +21,27 @@ const redHatMono = Red_Hat_Mono({
   variable: "--font-red-hat-mono",
 });
 
+const title = "Christan Tchayep — Industrial Computing & Cybersecurity"
+const description =
+  "Portfolio of Christan Tchayep: bachelor's in industrial computing (with distinction), master's student in cybersecurity at ULB and researcher at the CeREF. Automation, embedded systems, IoT and security."
+
 export const metadata: Metadata = {
-  title: "Christan Tchayep — Industrial Computing & Cybersecurity",
-  description:
-    "Portfolio of Christan Tchayep: bachelor's in industrial computing (with distinction), master's student in cybersecurity at ULB and researcher at the CeREF. Automation, embedded systems, IoT and security.",
+  // Turns relative links (such as the preview image) into full URLs for other sites.
+  metadataBase: new URL("https://christan.vercel.app"),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  // Preview shown when the link is shared (Discord, LinkedIn, WhatsApp, Facebook...).
+  // The image comes from src/app/opengraph-image.tsx.
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Christan Tchayep Portfolio",
+    title,
+    description,
+    locale: "en_GB",
+  },
+  twitter: { card: "summary_large_image", title, description },
   // Icons come from src/app: favicon.ico, icon.svg, apple-icon.png, manifest.ts.
 };
 
